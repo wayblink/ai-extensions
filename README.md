@@ -12,9 +12,9 @@
 | using-kanban | skill + 插件 + CLI | agent 与人共用的共享看板，CLI、MCP、HTTP 与 Web UI 共用一块事件溯源板 | [wayblink/using-kanban](https://github.com/wayblink/using-kanban) | `@wayblink/using-kanban-dsh` 0.1.0 | 在用 |
 | dsh-phrase | 插件 | 常用语句一键插入 composer | [wayblink/dsh-phrase](https://github.com/wayblink/dsh-phrase) | `dsh-phrase` 0.3.0 | 在用 |
 | dsh-notification-sound | 插件 | 任务完成提示音，按事件类型区分 | [wayblink/dsh-notification-sound](https://github.com/wayblink/dsh-notification-sound) | `dsh-notification-sound` 0.1.0 | 在用 |
-| dsh-scripts | 插件 | 右侧栏的一次性任务与常驻服务管理 | 本地 | `dsh-scripts` 0.1.0 | 待建远端 |
-| dsh-markdown-review | 插件 | 原生「第 N 轮改动」审阅面板里的 Markdown 预览 | 本地 | `@wayblink/dsh-markdown-review` 0.1.0 | 待建远端 |
-| dsh-flashcards | 插件 | 把对话或文档变成右侧栏可翻的闪卡 | 本地 | `dsh-flashcards` 0.1.0 | 待建远端 |
+| dsh-scripts | 插件 | 右侧栏的一次性任务与常驻服务管理 | [wayblink/dsh-scripts](https://github.com/wayblink/dsh-scripts) | `dsh-scripts` 0.1.0 | 在用 |
+| dsh-markdown-review | 插件 | 原生「第 N 轮改动」审阅面板里的 Markdown 预览 | [wayblink/dsh-markdown-review](https://github.com/wayblink/dsh-markdown-review) | `@wayblink/dsh-markdown-review` 0.1.0 | 在用 |
+| dsh-flashcards | 插件 | 把对话或文档变成右侧栏可翻的闪卡 | [wayblink/dsh-flashcards](https://github.com/wayblink/dsh-flashcards) | `dsh-flashcards` 0.1.0 | 在用 |
 | dsh-synapse | 插件 | 会话地图：把会话树画成主干加分支的图，带 minimap 与视口指示 | 待 fork | `dsh-synapse` 0.6.0 | 待 fork |
 
 ## 项目说明
@@ -47,19 +47,19 @@
 
 右侧栏的脚本面板，分两类：`service` 是长驻服务，有状态灯和 start/stop/restart；`task` 是一次性任务，跑完保留退出码和日志。
 
-本地 `~/yard/dsh-scripts`，已有 git 仓库但没有远端。包 `dsh-scripts` 0.1.0，要求 DSH ≥ 0.2.2-rc.2。
+仓库 `wayblink/dsh-scripts`，本地 `~/yard/dsh-scripts`。包 `dsh-scripts` 0.1.0，要求 DSH ≥ 0.2.2-rc.2。
 
 ### dsh-markdown-review
 
 DSH 原生审阅面板（「第 N 轮改动」）里把 Markdown 改动渲染成预览，而不是只显示源码。它通过 `client.inject` 依赖 `@deepseek-ai/dsh-client-ui-deliverables`、`dsh-client-locale`、`dsh-client-ui-slots` 这几个内部包，DSH 升级后要重新验证一遍，容易断。
 
-本地 `~/yard/dsh-markdown-review`，已有 git 仓库但没有远端。包名 `@wayblink/dsh-markdown-review`，engines 钉在 0.2.2-rc.5。
+仓库 `wayblink/dsh-markdown-review`，本地 `~/yard/dsh-markdown-review`。包名 `@wayblink/dsh-markdown-review`，engines 钉在 0.2.2-rc.5。
 
 ### dsh-flashcards
 
 把当前对话或一份文档变成右侧栏可翻的闪卡，每条一张、不加选择题。数据落在 `~/.dsh/dsh-flashcards.json`。
 
-本地 `~/yard/dsh-flashcards`，**还没 git init**，是这批项目里最容易丢的一个。包 `dsh-flashcards` 0.1.0，要求 DSH ≥ 0.2.2-rc.5。
+仓库 `wayblink/dsh-flashcards`，本地 `~/yard/dsh-flashcards`。包 `dsh-flashcards` 0.1.0，要求 DSH ≥ 0.2.2-rc.5。
 
 ### dsh-synapse
 
