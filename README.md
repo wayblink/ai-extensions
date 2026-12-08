@@ -2,7 +2,7 @@
 
 这是我自己开发、并在日常使用的 AI 工具扩展（skill 与插件）索引，目前以 DeepSeek Harness 为主，另有 pi 侧的包。这里不存代码，只存一份人工维护的清单：每个项目是什么、代码在哪、包叫什么、现在什么状态。
 
-项目本体一律放在各自的仓库里。这里的价值只有两点：想找某个插件时能在一页内找到；以及那些还没有远端仓库的项目不至于被忘掉。
+项目本体一律放在各自的仓库里。这里的价值只有一点：想找某个插件时能在一页内找到，并知道它现在是什么状态。
 
 ## 索引
 
@@ -15,7 +15,7 @@
 | dsh-scripts | 插件 | 右侧栏的一次性任务与常驻服务管理 | [wayblink/dsh-scripts](https://github.com/wayblink/dsh-scripts) | `dsh-scripts` 0.1.0 | 在用 |
 | dsh-markdown-review | 插件 | 原生「第 N 轮改动」审阅面板里的 Markdown 预览 | [wayblink/dsh-markdown-review](https://github.com/wayblink/dsh-markdown-review) | `@wayblink/dsh-markdown-review` 0.1.0 | 在用 |
 | dsh-flashcards | 插件 | 把对话或文档变成右侧栏可翻的闪卡 | [wayblink/dsh-flashcards](https://github.com/wayblink/dsh-flashcards) | `dsh-flashcards` 0.1.0 | 在用 |
-| dsh-synapse | 插件 | 会话地图：把会话树画成主干加分支的图，带 minimap 与视口指示 | 待 fork | `dsh-synapse` 0.6.0 | 待 fork |
+| dsh-synapse | 插件 | 会话地图：把会话树画成主干加分支的图，带 minimap 与视口指示 | [wayblink/dsh-synapse](https://github.com/wayblink/dsh-synapse) | `dsh-synapse` 0.6.0 | 在用 |
 
 ## 项目说明
 
@@ -65,7 +65,7 @@ DSH 原生审阅面板（「第 N 轮改动」）里把 Markdown 改动渲染成
 
 会话地图：把会话树按「最长路径为主干、其余分支左右交替」画出来，主干固定在中轴，配 minimap 和视口指示。
 
-上游是 `wayblink` 之外的 `liangmianya/dsh-synapse`，我在这条线上提交了主干绘制、minimap、开关与若干修复，本地 `~/yard/dsh-synapse` 的 origin 目前仍指向上游，这些提交没有自己的归宿。包 `dsh-synapse` 0.6.0，要求 node ≥ 22.19.0。
+上游是 `liangmianya/dsh-synapse`，我在这条线上提交了主干绘制、minimap、开关与若干修复，已 fork 到 `wayblink/dsh-synapse`，本地 `~/yard/dsh-synapse` 的 `origin` 指向 fork、`upstream` 指向上游。包 `dsh-synapse` 0.6.0，要求 node ≥ 22.19.0。
 
 ## 维护约定
 
