@@ -18,6 +18,7 @@ Every project below was written for my own workflow and is still installed on th
 | [dsh-markdown-review](#dsh-markdown-review) | DSH plugin | Markdown preview inside the native round-diff review panel | `@wayblink/dsh-markdown-review` 0.1.0 | In use |
 | [dsh-flashcards](#dsh-flashcards) | DSH plugin | Turn a conversation or a document into cards you flip in the sidebar | `dsh-flashcards` 0.1.0 | In use |
 | [dsh-synapse](#dsh-synapse) | DSH plugin | Session map: the session tree as cards with branches | `dsh-synapse` 0.6.0 | In use |
+| [dsh-pdf-toc](#dsh-pdf-toc) | DSH plugin | PDF outline (contents) navigation and clickable link annotations for the built-in PDF preview | `dsh-pdf-toc` 0.1.0 | In use |
 
 Versions are what each `package.json` declares today, not what a registry serves: as of 2026-12-08 only `dsh-synapse` is published to public npm. Install the rest from a checkout — `dsh plugin --profile desktop add link:$PWD`, or **Plugins → Add plugin** with the absolute path. The index names the package so you can find it in a profile's `node_modules` rather than to suggest `npm install` will work.
 
@@ -98,3 +99,13 @@ A session map: the session tree is drawn as cards with branches, so the shape of
 Upstream is [liangmianya/dsh-synapse](https://github.com/liangmianya/dsh-synapse); I added the trunk layout, the minimap, an opt-in toggle and a few fixes on that line, and forked it to [wayblink/dsh-synapse](https://github.com/wayblink/dsh-synapse). The local checkout at `~/yard/dsh-synapse` has `origin` on the fork and `upstream` on the original.
 
 **Repository** [wayblink/dsh-synapse](https://github.com/wayblink/dsh-synapse) · **Local** `~/yard/dsh-synapse` · **Package** `dsh-synapse` 0.6.0 · **Node** `>=22.19.0`
+
+### dsh-pdf-toc
+
+<img src="assets/screenshots/dsh-pdf-toc.png" width="720">
+
+The built-in PDF preview renders pages, but it has no document outline and treats link annotations as pixels. This plugin adds a **Contents** button to the preview toolbar: it lists the PDF bookmark outline and jumps to the chosen page (the panel closes afterwards), and overlays transparent hit areas on page links, so a printed table of contents and cross references jump and external URLs open in a new window.
+
+Parsing lives in the plugin's Host half (`POST /api/dsh-pdf-toc/parse`, pdfjs-dist) and stays on this machine. It relies on the built-in preview's internal DOM markers, so a DSH upgrade may need re-verification; it also only covers the built-in PDF renderer, not Office previews converted to PDF.
+
+**Repository** [wayblink/dsh-pdf-toc](https://github.com/wayblink/dsh-pdf-toc) · **Local** `~/Documents/deepseek-harness/default-workspace/dsh-pdf-toc` · **Package** `dsh-pdf-toc` 0.1.0 · **DSH** `0.3.0-rc.3`

@@ -18,6 +18,7 @@
 | [dsh-markdown-review](#dsh-markdown-review) | DSH 插件 | 原生「第 N 轮改动」审阅面板里的 Markdown 预览 | `@wayblink/dsh-markdown-review` 0.1.0 | 在用 |
 | [dsh-flashcards](#dsh-flashcards) | DSH 插件 | 把对话或文档变成右侧栏可翻的闪卡 | `dsh-flashcards` 0.1.0 | 在用 |
 | [dsh-synapse](#dsh-synapse) | DSH 插件 | 会话地图：会话树按卡片与分支绘制 | `dsh-synapse` 0.6.0 | 在用 |
+| [dsh-pdf-toc](#dsh-pdf-toc) | DSH 插件 | 内置 PDF 预览的书签目录跳转与页面链接点击 | `dsh-pdf-toc` 0.1.0 | 在用 |
 
 版本是各仓库 `package.json` 今天声明的值，不等于 registry 上有什么：截至 2026-12-08，只有 `dsh-synapse` 发布在公共 npm 上，其余都要从 checkout 装——`dsh plugin --profile desktop add link:$PWD`，或在 **插件 → 添加插件** 里填绝对路径。表里写包名，是为了让你在某个 profile 的 `node_modules` 里能认出它，不是暗示 `npm install` 能装到。
 
@@ -98,3 +99,13 @@ DSH 原生的「第 N 轮改动」审阅页里，Markdown 文件只会显示源�
 上游是 [liangmianya/dsh-synapse](https://github.com/liangmianya/dsh-synapse)，我在这条线上加了主干布局、minimap、显式开关和若干修复，并 fork 到 [wayblink/dsh-synapse](https://github.com/wayblink/dsh-synapse)。本机 `~/yard/dsh-synapse` 的 `origin` 指向 fork、`upstream` 指向上游。
 
 **仓库** [wayblink/dsh-synapse](https://github.com/wayblink/dsh-synapse) · **本机** `~/yard/dsh-synapse` · **包** `dsh-synapse` 0.6.0 · **Node** `>=22.19.0`
+
+### dsh-pdf-toc
+
+<img src="assets/screenshots/dsh-pdf-toc.png" width="720">
+
+内置 PDF 预览把页面画出来了，但既没有目录，也不认页面上的链接标注。这个插件在预览工具栏加一个「目录」按钮：点开是 PDF 的书签大纲，选一条就跳到对应页（面板随即收起）；页内 Link 标注叠成透明热区——印刷体目录页、交叉引用都能点，外部链接在新窗口打开。
+
+解析在插件的 Host 半边完成（`POST /api/dsh-pdf-toc/parse`，pdfjs-dist），不出本机。它依赖内置预览的内部 DOM 标记，DSH 升级要重新验；而且只增强内置 PDF 渲染器，Office 转出的 PDF 没有这个按钮。
+
+**仓库** [wayblink/dsh-pdf-toc](https://github.com/wayblink/dsh-pdf-toc) · **本机** `~/Documents/deepseek-harness/default-workspace/dsh-pdf-toc` · **包** `dsh-pdf-toc` 0.1.0 · **DSH** `0.3.0-rc.3`
