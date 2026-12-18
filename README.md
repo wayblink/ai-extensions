@@ -19,6 +19,7 @@ Every project below was written for my own workflow and is still installed on th
 | [dsh-flashcards](#dsh-flashcards) | DSH plugin | Turn a conversation or a document into cards you flip in the sidebar | `dsh-flashcards` 0.1.0 | In use |
 | [dsh-synapse](#dsh-synapse) | DSH plugin | Session map: the session tree as cards with branches | `dsh-synapse` 0.6.0 | In use |
 | [dsh-pdf-toc](#dsh-pdf-toc) | DSH plugin | PDF outline (contents) navigation and clickable link annotations for the built-in PDF preview | `dsh-pdf-toc` 0.1.0 | In use |
+| [dsh-feishu-sync](#dsh-feishu-sync) | DSH plugin | Sync Feishu group chats into local SQLite and browse/search them in the right sidebar | `dsh-feishu-sync` 1.2.1 | In use |
 
 Versions are what each `package.json` declares today, not what a registry serves: as of 2026-12-08 only `dsh-synapse` is published to public npm. Install the rest from a checkout — `dsh plugin --profile desktop add link:$PWD`, or **Plugins → Add plugin** with the absolute path. The index names the package so you can find it in a profile's `node_modules` rather than to suggest `npm install` will work.
 
@@ -109,3 +110,11 @@ The built-in PDF preview renders pages, but it has no document outline and treat
 Parsing lives in the plugin's Host half (`POST /api/dsh-pdf-toc/parse`, pdfjs-dist) and stays on this machine. It relies on the built-in preview's internal DOM markers, so a DSH upgrade may need re-verification; it also only covers the built-in PDF renderer, not Office previews converted to PDF.
 
 **Repository** [wayblink/dsh-pdf-toc](https://github.com/wayblink/dsh-pdf-toc) · **Local** `~/Documents/deepseek-harness/default-workspace/dsh-pdf-toc` · **Package** `dsh-pdf-toc` 0.1.0 · **DSH** `0.3.0-rc.3`
+
+### dsh-feishu-sync
+
+<img src="assets/screenshots/dsh-feishu-sync.png" width="720">
+
+Sync Feishu group messages into local SQLite and read, search and scroll back through them in a chat-style DSH right-sidebar panel. It checks every 30 seconds and only syncs groups whose own interval has elapsed; per-group intervals run from 1 minute to 1 hour, with incremental sync, full backfill, click-to-zoom images, recall notices and multi-keyword search. Everything stays in local `~/.feishu-sync/`. Adding a group never asks for an `oc_` group ID: add the lark-cli bot to the group and pick it from the candidate list in **Add group**. A **How to use** page inside the panel covers the rest, and the UI follows DSH's language (Chinese / English).
+
+**Repository** [wayblink/dsh-feishu-sync](https://github.com/wayblink/dsh-feishu-sync) · **Local** `~/Documents/deepseek-harness/default-workspace/feishu-sync/dsh-plugin` · **Package** `dsh-feishu-sync` 1.2.1 · **DSH** `>=0.2.2-rc.1`

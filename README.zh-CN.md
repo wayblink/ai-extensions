@@ -19,6 +19,7 @@
 | [dsh-flashcards](#dsh-flashcards) | DSH 插件 | 把对话或文档变成右侧栏可翻的闪卡 | `dsh-flashcards` 0.1.0 | 在用 |
 | [dsh-synapse](#dsh-synapse) | DSH 插件 | 会话地图：会话树按卡片与分支绘制 | `dsh-synapse` 0.6.0 | 在用 |
 | [dsh-pdf-toc](#dsh-pdf-toc) | DSH 插件 | 内置 PDF 预览的书签目录跳转与页面链接点击 | `dsh-pdf-toc` 0.1.0 | 在用 |
+| [dsh-feishu-sync](#dsh-feishu-sync) | DSH 插件 | 把飞书群聊同步到本机 SQLite，右侧栏按群浏览、搜索 | `dsh-feishu-sync` 1.2.1 | 在用 |
 
 版本是各仓库 `package.json` 今天声明的值，不等于 registry 上有什么：截至 2026-12-08，只有 `dsh-synapse` 发布在公共 npm 上，其余都要从 checkout 装——`dsh plugin --profile desktop add link:$PWD`，或在 **插件 → 添加插件** 里填绝对路径。表里写包名，是为了让你在某个 profile 的 `node_modules` 里能认出它，不是暗示 `npm install` 能装到。
 
@@ -109,3 +110,11 @@ DSH 原生的「第 N 轮改动」审阅页里，Markdown 文件只会显示源�
 解析在插件的 Host 半边完成（`POST /api/dsh-pdf-toc/parse`，pdfjs-dist），不出本机。它依赖内置预览的内部 DOM 标记，DSH 升级要重新验；而且只增强内置 PDF 渲染器，Office 转出的 PDF 没有这个按钮。
 
 **仓库** [wayblink/dsh-pdf-toc](https://github.com/wayblink/dsh-pdf-toc) · **本机** `~/Documents/deepseek-harness/default-workspace/dsh-pdf-toc` · **包** `dsh-pdf-toc` 0.1.0 · **DSH** `0.3.0-rc.3`
+
+### dsh-feishu-sync
+
+<img src="assets/screenshots/dsh-feishu-sync.png" width="720">
+
+把飞书群消息同步到本机 SQLite，在 DSH 右侧栏里按群看聊天记录、搜索和回看历史。每 30 秒检查一次，只拉取到期的群；支持按群设置 1 分钟到 1 小时的同步频率、增量同步和全量回填、图片点开查看、撤回提示与多关键词搜索。数据全在本机 `~/.feishu-sync/`。添加群不需要找 `oc_` 群 ID：先把 lark-cli 的机器人拉进群，再在「添加群」的候选列表里选中它；插件里还有一页使用说明，中英文界面按 DSH 语言切换。
+
+**仓库** [wayblink/dsh-feishu-sync](https://github.com/wayblink/dsh-feishu-sync) · **本机** `~/Documents/deepseek-harness/default-workspace/feishu-sync/dsh-plugin` · **包** `dsh-feishu-sync` 1.2.1 · **DSH** `>=0.2.2-rc.1`
