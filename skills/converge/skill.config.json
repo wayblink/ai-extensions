@@ -1,0 +1,13 @@
+{
+  "writer": {
+    "provider": null,
+    "model": null
+  },
+  "reviewers": [],
+  "maxRounds": 3,
+  "reviewOnly": false,
+  "consecutivePassesRequired": 1,
+  "allowSameModel": false,
+  "language": "zh-CN",
+  "outputDir": "files/converge"
+}

@@ -4,7 +4,7 @@
 
 > 一页看全：我日常在用的 DeepSeek Harness skill、插件与 CLI。
 
-下面每个项目都是为我自己的一套工作流写的，而且现在仍然装在这台机器上。这个仓库只解决一件事——记得住：想找「任务跑完会响一声的那个插件」或者「看板 CLI」，在一屏里就能找到，不必翻十几个 checkout。这里不放代码，每个扩展都有自己的仓库；这一页记的是它做什么、当前声明的包名和版本、本机放在哪，以及安装时最容易卡住的那个点。
+下面每个项目都是为我自己的一套工作流写的，而且现在仍然装在这台机器上。这个仓库主要解决一件事——记得住：想找「任务跑完会响一声的那个插件」或者「看板 CLI」，在一屏里就能找到，不必翻十几个 checkout。大多数扩展只在这里保留索引，代码各自在独立仓库；`converge` 是例外，它的完整 skill 源码直接放在 [`skills/converge/`](skills/converge/SKILL.md)，便于统一维护和分发。
 
 ## 索引
 
@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | [using-memory](#using-memory) | skill + DSH bundle | 跨会话记忆：规则进 `SPEC.md`、事实进 `MEMORY.md`、操作进 `log/`，文档按需检索 | `@wayblink/using-memory-dsh` 0.1.0 | 在用 |
 | [using-kanban](#using-kanban) | skill + DSH bundle + CLI | agent 与人共用的共享看板，CLI、MCP、HTTP、Web UI 共用一块事件溯源板 | `@wayblink/using-kanban-dsh` 0.1.0 | 在用 |
+| [converge](#converge) | skill（源码内嵌） | 三堂会审：主笔与独立评审多轮修改、复核，直到方案收敛或达到轮数上限 | 无 npm 包 · 1.0.0 | 在用 |
 | [dsh-phrase](#dsh-phrase) | DSH 插件 | 把常打的长句存下来，一键插进输入框 | `dsh-phrase` 0.3.0 | 在用 |
 | [dsh-notification-sound](#dsh-notification-sound) | DSH 插件 | 完成与失败的提示音，长任务不再悄无声息地结束 | `dsh-notification-sound` 0.1.0 | 在用 |
 | [dsh-scripts](#dsh-scripts) | DSH 插件 | 右侧栏里管理一次性任务与常驻服务 | `dsh-scripts` 0.1.0 | 在用 |
@@ -42,6 +43,14 @@ DSH 侧由 bundle 提供 `umem` 工具、`/umem` 命令和会话钩子，这几�
 一块事件溯源看板，四个入口共用一份数据：`ukb` CLI、`/ukb` 命令、侧边栏面板、HTTP 服务。卡片在 `someday → todo → doing → review → done` 之间流转；伞卡可以挂着子卡，但伞卡不阻塞子卡。它存在的意义是把「别人也要看见的活」挂出来——不管是人在盯，还是另一个 agent 来认领。
 
 **仓库** [wayblink/using-kanban](https://github.com/wayblink/using-kanban) · **本机** `~/yard/personal-skills/using-kanban` · **包** `@wayblink/using-kanban-dsh` 0.1.0 · **DSH** `>=0.2.2-rc.1` · **共享看板** 账号在 `<看板目录>/.ukb/accounts.json`，用 scrypt 加每账号参数存哈希，机器令牌同样只存哈希。
+
+### converge
+
+三堂会审是一个多模型方案迭代 skill：主笔先写方案，一个或多个不同模型独立评审，主笔逐条回应并修订，原评审复核，直到所有评审连续通过或达到最大评审轮数。轮数触顶不会算通过；同模型默认拒绝；每轮方案、评审原文和主笔回应都会落盘。
+
+源码在本仓库 [`skills/converge/`](skills/converge/SKILL.md)，包含默认配置、提示词模板与 12 个行为评测场景。安装时把整个 `converge` 目录复制到某个 profile 的 skill 根目录，例如 `~/.dsh/skills/`；它是普通文件系统 skill，不需要 npm 包或 DSH bundle。模型与轮数在 [`skill.config.json`](skills/converge/skill.config.json) 中配置，也可以用自然语言在单次任务里覆盖。
+
+**本机** `~/.dsh/skills/converge` · **版本** 1.0.0 · **验证** SkillForge 静态检查通过，并已完成一次 Step 5 主笔、DeepSeek V4.1 Flash 评审的两轮真实会审。
 
 ### dsh-phrase
 

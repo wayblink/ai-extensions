@@ -1,0 +1,23 @@
+{
+  "positive": [
+    "请对这份迁移方案做 converge 三堂会审，让不同模型评审后修订到收敛。",
+    "Use converge for this architecture design: one writer and an independent multi-model review.",
+    "我想让多个模型一起做 multi-model 迭代，作者修改后由其他模型复核，最多评审三轮。",
+    "请配置主笔和评审模型，用 multi-model review 检查这个设计，直到所有评审都通过。",
+    "这个方案需要 independent review，请用 converge 让作者逐条回应并保存每轮文件。",
+    "对，就是要 converge 这种多模型会审：先写方案，再独立评审、修订、复核。",
+    "请用三堂会审精神做一次 multi-model 设计评审，模型可配置，触顶不要冒充通过。",
+    "让不同 provider 的模型对计划做 converge 循环，复核通过后再告诉我结果。"
+  ],
+  "near_miss": [
+    "请直接 review 这段 Python 代码，只列出 bug，不需要多模型会审。",
+    "帮我把这份方案从中文翻译成英文。",
+    "请总结今天评审会的三条结论。",
+    "给这个函数补充单元测试并运行测试。",
+    "请解释什么是独立评审，以及它和代码审查有什么区别。"
+  ],
+  "holdout": [
+    "方案写完后换模型挑刺，作者改完再请它复核；这种 converge 流程请保留完整记录。",
+    "不要直接给最终稿，让 multi-model 三堂会审至少独立检查两轮。"
+  ]
+}

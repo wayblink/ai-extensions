@@ -4,7 +4,7 @@
 
 > A one-page map of the DeepSeek Harness skills, plugins and CLIs I build and run every day.
 
-Every project below was written for my own workflow and is still installed on this machine. The point of this repository is recall: when I need "the plugin that plays a sound when a run finishes" or "the board CLI", the answer is one screen away instead of buried in fifteen checkouts. No code lives here — each extension has its own repository, and this page records what it does, the package and version it declares today, where the working copy sits, and the one detail that usually trips people up during install.
+Every project below was written for my own workflow and is still installed on this machine. The point of this repository is recall: when I need "the plugin that plays a sound when a run finishes" or "the board CLI", the answer is one screen away instead of buried in fifteen checkouts. Most extensions are indexed here and keep their code in separate repositories; `converge` is the exception, with its complete skill source in [`skills/converge/`](skills/converge/SKILL.md) so it can be maintained and distributed together.
 
 ## Index
 
@@ -12,6 +12,7 @@ Every project below was written for my own workflow and is still installed on th
 |---|---|---|---|---|
 | [using-memory](#using-memory) | skill + DSH bundle | Cross-session memory: rules in `SPEC.md`, facts in `MEMORY.md`, operations in `log/`, documents retrieved on demand | `@wayblink/using-memory-dsh` 0.1.0 | In use |
 | [using-kanban](#using-kanban) | skill + DSH bundle + CLI | Shared board for agents and humans — CLI, MCP, HTTP and Web UI over one event-sourced board | `@wayblink/using-kanban-dsh` 0.1.0 | In use |
+| [converge](#converge) | skill (embedded source) | Three-chair review: a writer and independent reviewers revise and re-review a plan until it converges or hits the round limit | No npm package · 1.0.0 | In use |
 | [dsh-phrase](#dsh-phrase) | DSH plugin | Save the lines you type often, then drop one into the composer | `dsh-phrase` 0.3.0 | In use |
 | [dsh-notification-sound](#dsh-notification-sound) | DSH plugin | Completion and failure sounds, so a long run doesn't end in silence | `dsh-notification-sound` 0.1.0 | In use |
 | [dsh-scripts](#dsh-scripts) | DSH plugin | One-shot tasks and long-lived services, managed from the right sidebar | `dsh-scripts` 0.1.0 | In use |
@@ -42,6 +43,14 @@ The DSH bundle carries the `umem` tool, the `/umem` command and the session hook
 One event-sourced board with four front doors: the `ukb` CLI, the `/ukb` command, a sidebar panel and an HTTP server. Cards move through `someday → todo → doing → review → done`, and an umbrella card can own children without blocking them. It is meant for work that someone other than the current session has to see — a human steering, or another agent picking up a card.
 
 **Repository** [wayblink/using-kanban](https://github.com/wayblink/using-kanban) · **Local** `~/yard/personal-skills/using-kanban` · **Package** `@wayblink/using-kanban-dsh` 0.1.0 · **DSH** `>=0.2.2-rc.1` · **Shared board** accounts live in `<board-dir>/.ukb/accounts.json`, hashed with scrypt and per-account parameters; the machine token is stored only as a hash.
+
+### converge
+
+Converge is a multi-model plan iteration skill. A writer produces the plan, one or more different models review it independently, the writer responds to each point and revises, and the original reviewers re-review. It stops only when every reviewer passes for the required consecutive rounds or the review limit is reached. Hitting the limit is not a pass, same-model review is rejected by default, and every draft, review and author response is kept on disk.
+
+The source lives in [`skills/converge/`](skills/converge/SKILL.md) in this repository, including the default configuration, prompt templates and 12 behavioral eval scenarios. To install, copy the whole `converge` directory into a profile skill root such as `~/.dsh/skills/`; it is a plain filesystem skill and needs neither an npm package nor a DSH bundle. Configure models and rounds in [`skill.config.json`](skills/converge/skill.config.json), or override them in natural language for one run.
+
+**Local** `~/.dsh/skills/converge` · **Version** 1.0.0 · **Verification** SkillForge static checks pass, plus one real two-round run with Step 5 as writer and DeepSeek V4.1 Flash as reviewer.
 
 ### dsh-phrase
 
