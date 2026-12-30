@@ -21,8 +21,6 @@ Every project below was written for my own workflow and is still installed on th
 | [dsh-pdf-toc](#dsh-pdf-toc) | DSH plugin | PDF outline (contents) navigation and clickable link annotations for the built-in PDF preview | `dsh-pdf-toc` 0.1.0 | In use |
 | [dsh-feishu-sync](#dsh-feishu-sync) | DSH plugin | Sync Feishu group chats into local SQLite and browse/search them in the right sidebar | `dsh-feishu-sync` 1.2.1 | In use |
 | [dsh-workbench](#dsh-workbench) | DSH plugin | Save the current plugins and config as a workbench template and switch the whole setup in one click (coding / video), with export/import | `dsh-workbench` 0.2.0 | In use |
-| [dsh-cua-idle-foreground](#dsh-cua-idle-foreground) | DSH plugin | Computer Use uses the foreground only while the user is idle; background operations always pass | `dsh-cua-idle-foreground` 1.0.0 | In use |
-| [dsh-humanizer-arena](#dsh-humanizer-arena) | DSH plugin | Style arena: run one document through several installed humanizer skills, blind-vote, and keep per-genre win records | `dsh-humanizer-arena` 0.2.0 | In use |
 | [dsh-weird-name](#dsh-weird-name) | DSH plugin | Right-sidebar weird-name generator: place + adjective + noun + version, no repeats per browser, 1% lucky no-version draw | `dsh-weird-name` 1.1.0 | In use |
 
 Versions are what each `package.json` declares today, not what a registry serves: as of 2026-12-30 only the two KanbanPlus packages, `kanbanplus` and `@wayblink/kanbanplus-dsh` (both 0.3.0), are published to public npm. Install the rest from a checkout — `dsh plugin --profile desktop add link:$PWD`, or **Plugins → Add plugin** with the absolute path. The index names the package so you can find it in a profile's `node_modules` rather than to suggest `npm install` will work. Note the local `dsh-workbench` is a private package (0.2.0); the npm package of the same name, `dsh-workbench` 0.16.1, is a different project ([lee259/dsh-workbench](https://github.com/lee259/dsh-workbench), a right-sidebar file workspace).
@@ -128,18 +126,6 @@ Sync Feishu group messages into local SQLite and read, search and scroll back th
 Adds a **Workbenches** panel to the left sidebar: save the current profile's enabled bundle list and the full `cordis.patch.yml` text as a template, then switch the whole setup in one click — for example a Coding workbench and a Video workbench. Templates can be exported and imported; the share version strips likely-secret fields and lists what it removed, while a full backup keeps plaintext keys. Switching writes the profile and lets HMR re-compose it; if composition fails it restores the original files and running config. It does not store `node_modules` or dependency versions, credentials, sessions, attachments, or plugin-owned data under `~/.dsh/`, and workbenches share one profile's `node_modules`. Note the npm package of the same name, `dsh-workbench` 0.16.1 (lee259/dsh-workbench), is a different project; this local one is private 0.2.0.
 
 **Local** `~/Documents/deepseek-harness/default-workspace/dsh-workbench` · **Package** `dsh-workbench` 0.2.0 (private, local only)
-
-### dsh-cua-idle-foreground
-
-Installs a `ctx.tools.guard()` for Computer Use: `activate`, `show` and `useSystemInput: true` pass only when the user has had no keyboard/mouse input for the last `idleSeconds` seconds (default 60, 0 disables the guard); otherwise the call is rejected before dispatch with `CUA_USER_ACTIVE`. Accessibility reads, screenshots, background app launch, and window/element-directed input without `useSystemInput` always pass. Idle time is read from macOS CoreGraphics by a bundled native helper (no extra permission), checked again on every foreground call with no sticky grant, and a rejection tells the model not to retry in a loop or bypass the guard. The source lives only in the local workspace, with no separate remote.
-
-**Local** `~/Documents/deepseek-harness/default-workspace/dsh-cua-idle-foreground` · **Package** `dsh-cua-idle-foreground` 1.0.0 (private, local only) · **DSH** `>=0.4.0-rc.1 <0.5.0`
-
-### dsh-humanizer-arena
-
-The **Style arena** takes one source document (paste, upload `.txt/.md/.html/.docx/.pdf`, or paste an article link to fetch the text; capped at 20,000 characters) and sends it to 2–6 installed writing / anti-AI-slop skills on the same current default model at once. Results are blind-voted by default, and wins are tallied per target genre. Each result card adds a numeric-preservation reminder plus length ratio and truncation flags; there is no automatic score. Limits: at most 6 skills and 4 minutes per run, no mid-run cancel, model fixed to the current default. Records stay on this machine under `~/.dsh/humanizer-arena/runs/`.
-
-**Local** `~/Documents/deepseek-harness/default-workspace/dsh-humanizer-arena` · **Package** `dsh-humanizer-arena` 0.2.0 (private, local only) · **DSH** `>=0.4.0-rc.1 <0.5.0` · **Node** `>=20`
 
 ### dsh-weird-name
 

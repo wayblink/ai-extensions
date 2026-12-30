@@ -21,8 +21,6 @@
 | [dsh-pdf-toc](#dsh-pdf-toc) | DSH 插件 | 内置 PDF 预览的书签目录跳转与页面链接点击 | `dsh-pdf-toc` 0.1.0 | 在用 |
 | [dsh-feishu-sync](#dsh-feishu-sync) | DSH 插件 | 把飞书群聊同步到本机 SQLite，右侧栏按群浏览、搜索 | `dsh-feishu-sync` 1.2.1 | 在用 |
 | [dsh-workbench](#dsh-workbench) | DSH 插件 | 把当前插件与配置存成工作台模板，一键切换整套形态（编程 / 视频创作），支持导出导入 | `dsh-workbench` 0.2.0 | 在用 |
-| [dsh-cua-idle-foreground](#dsh-cua-idle-foreground) | DSH 插件 | 电脑操作只在用户空闲时用前台，用户活跃时只用后台 | `dsh-cua-idle-foreground` 1.0.0 | 在用 |
-| [dsh-humanizer-arena](#dsh-humanizer-arena) | DSH 插件 | 文风擂台：同一文档交给多个已装 humanizer 技能改写，盲评并按文体记战绩 | `dsh-humanizer-arena` 0.2.0 | 在用 |
 | [dsh-weird-name](#dsh-weird-name) | DSH 插件 | 右侧栏怪名字生成器：地名 + 形容词 + 名词 + 版本，抽过不重复，1% 概率出幸运无版本款 | `dsh-weird-name` 1.1.0 | 在用 |
 
 版本是各仓库 `package.json` 今天声明的值，不等于 registry 上有什么：截至 2026-12-30，表里只有 KanbanPlus 的 `kanbanplus` 与 `@wayblink/kanbanplus-dsh`（均 0.3.0）发布在公共 npm 上，其余都要从 checkout 装——`dsh plugin --profile desktop add link:$PWD`，或在 **插件 → 添加插件** 里填绝对路径。表里写包名，是为了让你在某个 profile 的 `node_modules` 里能认出它，不是暗示 `npm install` 能装到。注意本机的 `dsh-workbench` 是 private 包（0.2.0）；npm 上同名的 `dsh-workbench` 0.16.1 是 [lee259/dsh-workbench](https://github.com/lee259/dsh-workbench) 的另一个项目（右侧文件工作区），不是这个。
@@ -128,18 +126,6 @@ DSH 原生的「第 N 轮改动」审阅页里，Markdown 文件只会显示源�
 给 DSH 的 profile 加一个「工作台」面板：把当前启用的组合包列表与 `cordis.patch.yml` 原文存成模板，一键切换整套形态，比如「编程」和「视频创作」。模板可导出 / 导入，分享版会自动清掉疑似密钥的字段并列出被移除的路径，完整备份则保留明文密钥；切换写回 profile 后由 HMR 热重组合，组合失败会恢复原文件与原运行配置。不保存 `node_modules` 与依赖版本、凭据、会话、附件，以及各插件自己存在 `~/.dsh/` 下的数据；工作台之间共用同一个 profile 的 `node_modules`。注意 npm 上的同名 `dsh-workbench`（lee259/dsh-workbench 0.16.1）是另一个项目，本机这个是 private 0.2.0。
 
 **本机** `~/Documents/deepseek-harness/default-workspace/dsh-workbench` · **包** `dsh-workbench` 0.2.0（private，仅本地）
-
-### dsh-cua-idle-foreground
-
-给 Computer Use 装一个 `ctx.tools.guard()`：`activate`、`show` 和 `useSystemInput: true` 只在用户最近 `idleSeconds` 秒（默认 60，0 表示关闭）内没有键鼠输入时放行，否则在派发前拒绝并返回 `CUA_USER_ACTIVE`；无障碍读取、截图、后台启动应用，以及不带 `useSystemInput` 的定向点击 / 输入等后台操作始终允许。空闲时长由随包的原生小工具读取 macOS CoreGraphics（不需要额外权限），每次前台调用重新判断，不留持续授权；被拒时提示模型不要死循环重试或绕过守卫。源码只在本机 workspace，没有单独远端。
-
-**本机** `~/Documents/deepseek-harness/default-workspace/dsh-cua-idle-foreground` · **包** `dsh-cua-idle-foreground` 1.0.0（private，仅本地） · **DSH** `>=0.4.0-rc.1 <0.5.0`
-
-### dsh-humanizer-arena
-
-「文风擂台」：把同一篇原文（直接粘贴、上传 `.txt/.md/.html/.docx/.pdf` 或贴文章链接抓正文，上限 2 万字）同时交给 2–6 个已安装的写作 / 去 AI 味技能，用同一个当前默认模型并发改写，默认盲评投票，再按目标文体累计每个技能的胜率。每张结果卡附数字保留提醒、长度比例与截断提示，不做自动打分；一次最多 6 个技能、最多等 4 分钟，不支持中途取消，模型固定为当前默认模型。记录落在 `~/.dsh/humanizer-arena/runs/`，只存本机。
-
-**本机** `~/Documents/deepseek-harness/default-workspace/dsh-humanizer-arena` · **包** `dsh-humanizer-arena` 0.2.0（private，仅本地） · **DSH** `>=0.4.0-rc.1 <0.5.0` · **Node** `>=20`
 
 ### dsh-weird-name
 
