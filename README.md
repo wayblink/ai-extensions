@@ -125,7 +125,7 @@ Sync Feishu group messages into local SQLite and read, search and scroll back th
 
 Adds a **Workbenches** panel to the left sidebar: save the current profile's enabled bundle list and the full `cordis.patch.yml` text as a template, then switch the whole setup in one click — for example a Coding workbench and a Video workbench. Templates can be exported and imported; the share version strips likely-secret fields and lists what it removed, while a full backup keeps plaintext keys. Switching writes the profile and lets HMR re-compose it; if composition fails it restores the original files and running config. It does not store `node_modules` or dependency versions, credentials, sessions, attachments, or plugin-owned data under `~/.dsh/`, and workbenches share one profile's `node_modules`. Note the npm package of the same name, `dsh-workbench` 0.16.1 (lee259/dsh-workbench), is a different project; this local one is private 0.2.0.
 
-**Local** `~/Documents/deepseek-harness/default-workspace/dsh-workbench` · **Package** `dsh-workbench` 0.2.0 (private, local only)
+**Repository** [wayblink/dsh-workbench](https://github.com/wayblink/dsh-workbench) · **Local** `~/Documents/deepseek-harness/default-workspace/dsh-workbench` · **Package** `dsh-workbench` 0.2.0 (private)
 
 ### dsh-weird-name
 

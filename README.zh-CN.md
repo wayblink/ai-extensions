@@ -125,7 +125,7 @@ DSH 原生的「第 N 轮改动」审阅页里，Markdown 文件只会显示源�
 
 给 DSH 的 profile 加一个「工作台」面板：把当前启用的组合包列表与 `cordis.patch.yml` 原文存成模板，一键切换整套形态，比如「编程」和「视频创作」。模板可导出 / 导入，分享版会自动清掉疑似密钥的字段并列出被移除的路径，完整备份则保留明文密钥；切换写回 profile 后由 HMR 热重组合，组合失败会恢复原文件与原运行配置。不保存 `node_modules` 与依赖版本、凭据、会话、附件，以及各插件自己存在 `~/.dsh/` 下的数据；工作台之间共用同一个 profile 的 `node_modules`。注意 npm 上的同名 `dsh-workbench`（lee259/dsh-workbench 0.16.1）是另一个项目，本机这个是 private 0.2.0。
 
-**本机** `~/Documents/deepseek-harness/default-workspace/dsh-workbench` · **包** `dsh-workbench` 0.2.0（private，仅本地）
+**仓库** [wayblink/dsh-workbench](https://github.com/wayblink/dsh-workbench) · **本机** `~/Documents/deepseek-harness/default-workspace/dsh-workbench` · **包** `dsh-workbench` 0.2.0（private）
 
 ### dsh-weird-name
 
